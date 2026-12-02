@@ -207,7 +207,7 @@ En la instancia de OCI, selecciona **Database connection**. En **TLS authenticat
 
 #### EcoredLow 
 
-(description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.sa-saopaulo-1.oraclecloud.com))(connect_data=(service_name=gc0e6cd00d72199_ecored_low.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))
+se copia y se usa en el archivo.
 
 ### Paso 3.2. Crear el archivo de variables de entorno
 
