@@ -157,6 +157,7 @@ WHERE table_name IN ('EMPRESAS', 'MATERIALES');
 > 🎥 **Video de apoyo:** Login con usuario ECORED y Creación de tablas.
 >
 > [Ver video del procedimiento (5 minutos)](https://www.loom.com/share/4d4c8fd35ecb4fa19491d29dca44240f)
+## la fase 1 se hizo previamente, se pasa a fase 2:
 
 ## Fase 2. Clonar el código fuente
 
@@ -172,6 +173,8 @@ code .
 ## Resultado en visual studio
 
 <img width="1099" height="601" alt="image" src="https://github.com/user-attachments/assets/12c13efd-a71a-4a01-a633-9ed300e386e7" />
+
+Se enseña como se copia cada archivo dentro del repositorio en nuestra carpeta.
 
 ### Paso 2.2. Identificar los archivos
 
@@ -284,6 +287,8 @@ En Materiales registra:
 | Ubicación | Bodega principal |
 
 Pulsa **Guardar publicación**.
+
+Se guarda correctamente los datos alojados en la pagina.
 
 <img width="475" height="239" alt="image" src="https://github.com/user-attachments/assets/f954f9f4-f15c-437a-b7c7-1d4a3c6a296a" />
 
