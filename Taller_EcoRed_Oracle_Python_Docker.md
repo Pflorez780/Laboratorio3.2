@@ -194,6 +194,8 @@ ecored-oracle/
 
 `frontend/` contiene la interfaz; `app.py` contiene el backend; `requirements.txt` contiene las dependencias. No se requiere programar el frontend ni el backend.
 
+Se logra identificar cada archivo, a excepcion del env el cual toca crearlo de 0.
+
 ## Fase 3. Configurar la conexión a Oracle
 
 ### Paso 3.1. Obtener la cadena de conexión
@@ -210,7 +212,9 @@ En la instancia de OCI, selecciona **Database connection**. En **TLS authenticat
 Copy-Item .env.example .env
 ```
 
+
 <img width="1086" height="213" alt="image" src="https://github.com/user-attachments/assets/dd723525-ca9b-4e9b-b5a9-73751bbd37b6" />
+
 
 Abre `.env` y reemplaza los valores de ejemplo:
 
@@ -219,6 +223,7 @@ DB_USER=ECORED
 DB_PASSWORD=REEMPLAZAR
 DB_DSN=REEMPLAZAR_CON_CADENA_TLS
 ```
+Al el .env no existir, se creo completamente de 0 y no hubo necesidad de copiar o cambiar valores.
 
 Pega el descriptor TLS completo en una sola línea y sin comillas externas. Usa la contraseña del usuario ECORED, no la de ADMIN. No publiques `.env` ni lo muestres en el video.
 
@@ -305,6 +310,8 @@ JOIN materiales m ON e.id_empresa = m.id_empresa;
 <img width="356" height="135" alt="image" src="https://github.com/user-attachments/assets/4d72fa22-fe42-4907-b647-7264d6a3838f" />
 
 Detén el backend con `Ctrl+C`.
+
+Se evidencia que se mantiene los datos ingresados en la pagina en la base de datos, demostrando que la conexion es estable
 
 ## Fase 5. Construir y ejecutar el contenedor Docker
 
