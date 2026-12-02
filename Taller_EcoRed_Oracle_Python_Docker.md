@@ -240,6 +240,7 @@ py -3.12 -m venv .venv
 ```powershell
 .\.venv\Scripts\python.exe app.py
 ```
+Para la correcta ejecucion se cambia Mtls a tls, quitando el mtls obligatorio y editandolo en OCIR.
 
 Abre http://localhost:5000/api/estado. El resultado esperado es:
 
@@ -262,6 +263,9 @@ Abre http://localhost:5000, utiliza el acceso simulado y registra:
 
 Pulsa **Guardar empresa**.
 
+<img width="1124" height="293" alt="image" src="https://github.com/user-attachments/assets/f1079e65-26f4-456f-9509-4273608abbb1" />
+
+
 ### Paso 4.4. Registrar un material
 
 En Materiales registra:
@@ -276,6 +280,9 @@ En Materiales registra:
 
 Pulsa **Guardar publicación**.
 
+<img width="475" height="239" alt="image" src="https://github.com/user-attachments/assets/f954f9f4-f15c-437a-b7c7-1d4a3c6a296a" />
+
+
 ### Paso 4.5. Verificar la información en Oracle
 
 En Database Actions, ingresa con ECORED y ejecuta:
@@ -285,6 +292,9 @@ SELECT * FROM empresas;
 SELECT * FROM materiales;
 ```
 
+<img width="553" height="323" alt="image" src="https://github.com/user-attachments/assets/99a3af60-36e9-4d7b-9ff6-908dd53090a6" />
+
+
 Comprueba la relación entre ambas tablas:
 
 ```sql
@@ -292,6 +302,7 @@ SELECT e.nombre, m.tipo_material, m.cantidad, m.unidad
 FROM empresas e
 JOIN materiales m ON e.id_empresa = m.id_empresa;
 ```
+<img width="356" height="135" alt="image" src="https://github.com/user-attachments/assets/4d72fa22-fe42-4907-b647-7264d6a3838f" />
 
 Detén el backend con `Ctrl+C`.
 
@@ -311,6 +322,8 @@ COPY frontend/ frontend/
 EXPOSE 5000
 CMD ["python", "app.py"]
 ```
+<img width="626" height="262" alt="image" src="https://github.com/user-attachments/assets/82fde0b5-5054-447b-a199-d305ffd42675" />
+
 
 `FROM` selecciona Python, `WORKDIR` establece la carpeta de trabajo, `COPY` copia archivos, `RUN` instala dependencias, `EXPOSE` documenta el puerto y `CMD` inicia el backend.
 
@@ -325,6 +338,10 @@ docker images
 
 En **Images** comprueba que aparezca `ecored-oracle:v1`.
 
+<img width="1243" height="816" alt="image" src="https://github.com/user-attachments/assets/266ba4f1-1361-49dd-879d-7488fbc774e8" />
+
+
+
 ### Paso 5.3. Ejecutar el contenedor
 
 ```powershell
@@ -337,6 +354,9 @@ docker run -d --name ecored-container -p 127.0.0.1:8080:5000 --env-file .env eco
 
 Abre http://localhost:8080. Ingresa con el acceso simulado, comprueba los registros existentes y registra otra empresa y otro material. Verifica los nuevos datos en Oracle con las consultas del paso 4.5.
 
+<img width="546" height="262" alt="image" src="https://github.com/user-attachments/assets/d73df8f9-cfae-47d9-89c7-47827b6df19e" />
+
+
 ### Paso 5.5. Comprobar la persistencia de los datos
 
 ```powershell
@@ -344,7 +364,16 @@ docker stop ecored-container
 docker start ecored-container
 ```
 
+<img width="478" height="113" alt="image" src="https://github.com/user-attachments/assets/2ddb0a97-9d1a-4cfe-b620-1d9f988794e2" />
+
+
 Vuelve a abrir http://localhost:8080 y comprueba que los registros continúan disponibles.
+
+### Resultado:
+
+<img width="1307" height="344" alt="image" src="https://github.com/user-attachments/assets/e1fea4d1-9c97-41e8-97bd-a9bab29cb529" />
+
+Se evidencia que se mantiene pese al reinicio de la app.
 
 ## Reto y entregable
 
