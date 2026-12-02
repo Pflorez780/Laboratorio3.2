@@ -169,7 +169,7 @@ git clone https://github.com/adanbeltran/ecored-oracle.git
 cd ecored-oracle
 code .
 ```
-#Resultado en visual studio
+## Resultado en visual studio
 
 <img width="1099" height="601" alt="image" src="https://github.com/user-attachments/assets/12c13efd-a71a-4a01-a633-9ed300e386e7" />
 
@@ -187,6 +187,10 @@ ecored-oracle/
 ├── .gitignore
 └── .dockerignore
 ```
+
+## Resultado en archivos  Visual
+<img width="303" height="247" alt="image" src="https://github.com/user-attachments/assets/682e2312-91e7-46f4-a1f9-7ad5286cde97" />
+
 
 `frontend/` contiene la interfaz; `app.py` contiene el backend; `requirements.txt` contiene las dependencias. No se requiere programar el frontend ni el backend.
 
