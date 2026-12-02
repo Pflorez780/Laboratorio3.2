@@ -200,11 +200,17 @@ ecored-oracle/
 
 En la instancia de OCI, selecciona **Database connection**. En **TLS authentication**, selecciona **TLS** (no Mutual TLS). Copia la cadena completa del servicio `ecored_low` (o el servicio LOW mostrado por OCI), sin el nombre del alias ni el signo igual que lo separa del descriptor. Debe ser el descriptor que empieza por `(description=`. No necesitas descargar un wallet.
 
+#### EcoredLow 
+
+(description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.sa-saopaulo-1.oraclecloud.com))(connect_data=(service_name=gc0e6cd00d72199_ecored_low.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))
+
 ### Paso 3.2. Crear el archivo de variables de entorno
 
 ```powershell
 Copy-Item .env.example .env
 ```
+
+<img width="1086" height="213" alt="image" src="https://github.com/user-attachments/assets/dd723525-ca9b-4e9b-b5a9-73751bbd37b6" />
 
 Abre `.env` y reemplaza los valores de ejemplo:
 
@@ -215,6 +221,8 @@ DB_DSN=REEMPLAZAR_CON_CADENA_TLS
 ```
 
 Pega el descriptor TLS completo en una sola línea y sin comillas externas. Usa la contraseña del usuario ECORED, no la de ADMIN. No publiques `.env` ni lo muestres en el video.
+
+<img width="727" height="132" alt="image" src="https://github.com/user-attachments/assets/b5268574-6ee8-4484-a95e-bf454cf497a7" />
 
 ## Fase 4. Ejecutar y probar desde VS Code
 
